@@ -2,7 +2,7 @@
 
 ## ADR-001 — Hybrid scoring architecture
 
-Status: Deterministic scoring and routing implemented. LLM extraction proposed.
+Status: Deterministic scoring and routing implemented. Groq extraction implemented in ADR-003.
 
 ### Problem
 
@@ -46,7 +46,7 @@ Routing checks sensitivity or uncertainty first, then opt-out and disqualificati
 
 ### Later implementation choices
 
-The earlier design proposes Pydantic for evidence-backed extraction and Supabase PostgreSQL for transactional storage, with SQLite as a simpler option. Multi-turn orchestration remains open. The proposed demo simulates channels, delivery and calendar slots and tracks slot selection and confirmation. Label simulated bookings clearly.
+The earlier design proposes Pydantic for evidence-backed extraction and Supabase PostgreSQL for transactional storage, with SQLite as a simpler option. Multi-turn orchestration is described in ADR-004. The proposed demo simulates channels, delivery and calendar slots and tracks slot selection and confirmation. Label simulated bookings clearly.
 
 ## ADR-002 — SQLite intake and identity resolution
 
@@ -56,7 +56,7 @@ SQLite keeps the local assessment reproducible without credentials or a database
 - Identity keys include their kind. Email uses case folding. Sender IDs use exact trimmed strings. Phones use E.164. Website-only leads accept additional contacts on a match. No match creates a lead, including for each distinct anonymous event. Conflicting known keys return 409 without merging.
 - The channels have no common field. After one identity exists, a trusted local caller can use `link_verified_email` to register the other before its first event. The helper assumes prior verification and refuses to combine existing leads. No public webhook can request this link.
 - Website contact ownership is assumed for synthetic data. Shared, inaccurate or forged contacts could associate the wrong person. Verify ownership before real use. The local database stores normalized messages and contacts in plaintext. Use synthetic inputs only.
-- Creation records a single transition into `new`. Later messages preserve state. Every accepted event queues one pending extraction action in the same transaction. A failed write rolls everything back. Operational storage failures return 503. No worker consumes these actions yet.
+- Creation records a single transition into `new`. Later messages preserve state. Every accepted event queues one pending extraction action in the same transaction. A failed write rolls everything back. Operational storage failures return 503. The Phase 4 worker consumes these actions.
 
 ### Phone identity
 
@@ -71,3 +71,19 @@ Existing SQLite keys are not rewritten. A valid submission reusing an event ID w
 The local `python -m app.link_demo leadflow.sqlite3` command represents a trusted operator with a fixed, independently confirmed fixture (`demo-7`, `demo@example.test`). It simulates verification. It does not prove ownership. The database path is the only argument. Run it after the first channel event and before the other channel arrives. The helper checks both keys within the existing write transaction. Neither known fails, one known attaches the other, the same pair is safe to repeat, and two different leads raise `IntakeConflict`. Resolving that conflict requires separate review.
 
 Public schemas reject cross-channel fields and verification flags. Message text never contributes to identity matching. A website form matching an Instagram-linked lead cannot introduce a new contact (409), even a legitimate new phone. This prevents indirectly linking another identity through a known contact. Existing website contacts remain associated when an operator links a website lead. The operator must trust that record. Anyone claiming an existing identifier can still submit events against it in this simulation.
+
+## ADR-003 — Evidence and qualification
+
+Groq proposes exact excerpts or null, with a 12-second SDK timeout and automatic retries disabled. V1 uses a template. V2 adds multilingual examples and injection guidance. Pydantic checks keys, types and verbatim evidence. Missing information is derived from absent message evidence. Budget and currency retain original wording. Quotes can still be misinterpreted. Contact excerpts never update identity records.
+
+Confidence estimates extraction reliability independently of points. Start at 0.90 for validated first-pass evidence or 0.75 after retry. All-null output gets 0.65. Ambiguity or a recognized injection pattern overrides these to 0.30. Failed extraction gets 0. Below 0.60 sets `Facts.uncertain`, so `policy.decide` recommends review and blocks outbound. These are uncalibrated heuristics. Explicit English opt-out patterns supplement model detection.
+
+The worker allows one regeneration for invalid output or one retry for timeout or connection loss, two calls total. It claims each action before network I/O. One result per event and completion or failure commit together. Failed rows retain a review fallback and are excluded from automatic reruns. Review failed actions manually. A hard crash can leave a processing row requiring manual recovery after confirming the worker stopped. Qualification is per message. No outbound action executes.
+
+## ADR-004 — Conversation routing
+
+Keep each message qualification intact. Process turns in intake order per lead and combine positive Boolean facts during an active conversation. Reuse `policy.decide` on the combined facts. A parked lead starts fresh on a new enquiry. Corrections cannot reliably retract earlier evidence with this Boolean schema.
+
+Ask one round of one or two questions for missing need or fit. After a reply or 24 hours, disable further clarification and score the available evidence. Hot opens a Meet or Teams conversation. Warm schedules a follow-up after 24 hours. Cold parks unless the policy requests clarification or safety intervention. These demo timers start at routing time and advance on command. Phase 6 should anchor reply deadlines to actual delivery.
+
+Ingestion cancels stale outreach before extraction. Unprocessed replies block timers and booking confirmation. Booking and handover cancel scheduled and pending outreach. Booked, opted-out and human-owned leads cannot resume automated outreach. Sensitive or uncertain turns queue human review, including after opt-out. Local operator events are synthetic. Each event gets one lifecycle step, with state changes and actions committed together. No delivery or calendar integration runs here.

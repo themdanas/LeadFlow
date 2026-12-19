@@ -7,7 +7,8 @@ from policy import Facts, decide
 
 class PolicyTests(unittest.TestCase):
     def test_cases(self):
-        for message, flags, tier, action in json.loads(Path(__file__).with_name("cases.json").read_text()):
+        cases = Path(__file__).resolve().parents[1] / "cases.json"
+        for message, flags, tier, action in json.loads(cases.read_text()):
             with self.subTest(message=message):
                 result = decide(Facts(**dict.fromkeys(flags, True)))
                 self.assertEqual((result["tier"], result["action"]), (tier, action))

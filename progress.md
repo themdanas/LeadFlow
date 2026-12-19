@@ -4,7 +4,7 @@
 
 The earlier progress entry listed a scoring engine, fixtures and three passing test suites. This checkout contained only a tracked README and local planning files. The requirements and decision files under `docs/` were empty, and the requirements filename was misspelled.
 
-Restored [policy.py](policy.py), [test_policy.py](test_policy.py) and [cases.json](cases.json) from the earlier local LeadFlow workspace. The [requirements](docs/REQUIREMENTS.md) summarize the candidate brief. The [decision record](docs/DECISIONS.md) distinguishes implemented policy from proposed integrations.
+Restored [policy.py](policy.py), [test_policy.py](tests/test_policy.py) and [cases.json](cases.json) from the earlier local LeadFlow workspace. The [requirements](docs/REQUIREMENTS.md) summarize the candidate brief. The [decision record](docs/DECISIONS.md) distinguishes implemented policy from proposed integrations.
 
 ## Verification
 
@@ -52,10 +52,40 @@ Expect two rows with the same lead ID and one pending action each. Repeat the se
 
 Ran `.ldenv/bin/pytest -q` with 31 passing tests and 10 passing subtests. Six new tests use temporary SQLite files and cover restart, known and unrelated identities, contact updates, conflicts, concurrent retries and rollback after a forced write failure. HTTP tests run in process. The Starlette HTTPX warning remains.
 
-Phase 4 will extract facts and explain scores. Pending actions have no worker yet. No live integrations were exercised.
+At the end of Phase 3, extraction actions were pending. No live integrations were exercised in that phase.
 
 ### Phase 3 identity refinement
 
 US national and international phone formats now normalize to E.164. Invalid values return 422. Website-only contact updates still work. New contacts on Instagram-linked leads return 409. See [ADR-002](docs/DECISIONS.md) for the trust boundary and legacy database limitations.
 
 Ran `.ldenv/bin/python -m pytest -q` with 42 passing tests and 10 passing subtests. The existing Starlette HTTPX deprecation warning remains. The new tests exercise formatted retries, distinct numbers, legacy replay conflicts, invalid input, international parsing, the local command, webhook ingestion, rejected verification claims and conflicts. Tests use in-process HTTP, a real local subprocess and temporary SQLite files. No live identity verification was performed. `.ldenv/bin/python -m pip check` found no broken requirements.
+
+## Phase 4 — Groq extraction and qualification
+
+Install `requirements.txt` in `.ldenv`. For a fresh setup copy `.env.example` to `.env` and set `GROQ_API_KEY` and optionally `GROQ_MODEL`. From the project root, load your local shell-compatible file and run these commands separately.
+
+```bash
+set -a; source .env; set +a
+.ldenv/bin/python -m app.worker --smoke
+.ldenv/bin/python -m app.worker --prompt v2
+sqlite3 leadflow.sqlite3 'SELECT event_id, classification, points, confidence, reasoning FROM qualifications;'
+```
+
+The smoke command sends one synthetic message without writing to SQLite. The worker drains pending extraction actions. Use `--prompt v1` for baseline extraction on new events. V2 is the default. Only message text is sent, including any contacts written in that text. Use synthetic data only.
+
+Verified 66 tests and 10 subtests with `.ldenv/bin/python -m pytest -q`. SDK tests use mocked HTTP. One existing Starlette HTTPX deprecation warning remains. Live Groq checks with `qwen/qwen3.8-27b` returned Warm (65) for the V2 CRM smoke message and Hot (100) for a separate V1 webhook in temporary SQLite. Replay processed zero additional jobs. The project database had zero pending actions. These two checks do not measure comparative accuracy.
+
+See [ADR-003](docs/DECISIONS.md) for confidence, fallback and recovery limits.
+
+## Phase 5 — Conversation lifecycle
+
+The Phase 4 worker CLI now routes qualified events after extraction. Run the following from the project root to process existing qualifications and due timers without Groq, then inspect the history.
+
+```bash
+.ldenv/bin/python -m app.lifecycle
+sqlite3 leadflow.sqlite3 'SELECT lead_id, event_id, classification, points, action, draft, due_at FROM lifecycle_steps ORDER BY rowid;'
+```
+
+For a synthetic lead with ID 1, use `.ldenv/bin/python -m app.lifecycle --booked 1` to confirm an active invitation or follow-up, or `.ldenv/bin/python -m app.lifecycle --handover 1` to assign human review. Substitute the actual lead ID. Webhooks cannot confirm bookings.
+
+Ran `.ldenv/bin/python -m pytest -q` with 79 passing tests and 10 passing subtests. The existing Starlette HTTPX warning remains. The 13 new tests use synthetic messages, mocked qualification, temporary SQLite and a controlled clock. They cover replies, deadlines, safety, trusted confirmations, cancellation, replay and rollback. No messages or calendar invitations were sent. See [ADR-004](docs/DECISIONS.md) for assumptions. Phase 6 delivery remains pending.

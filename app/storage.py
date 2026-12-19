@@ -50,6 +50,33 @@ def initialize(path: Path) -> None:
                 status TEXT NOT NULL,
                 PRIMARY KEY (event_id, kind)
             );
+            CREATE TABLE IF NOT EXISTS qualifications (
+                event_id TEXT PRIMARY KEY NOT NULL REFERENCES events(event_id),
+                extraction TEXT,
+                facts TEXT NOT NULL,
+                classification TEXT NOT NULL,
+                points INTEGER NOT NULL,
+                signals TEXT NOT NULL,
+                confidence REAL NOT NULL,
+                reasoning TEXT NOT NULL,
+                recommended_action TEXT NOT NULL,
+                suppress_outbound INTEGER NOT NULL,
+                prompt_version TEXT NOT NULL,
+                model_version TEXT NOT NULL,
+                attempts INTEGER NOT NULL,
+                error TEXT,
+                created_at TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS lifecycle_steps (
+                event_id TEXT PRIMARY KEY NOT NULL REFERENCES events(event_id),
+                lead_id INTEGER NOT NULL REFERENCES leads(id),
+                facts TEXT NOT NULL,
+                classification TEXT NOT NULL,
+                points INTEGER NOT NULL,
+                action TEXT NOT NULL,
+                draft TEXT,
+                due_at TEXT
+            );
         """)
 
 
@@ -106,6 +133,14 @@ def link_verified_email(path: Path, *, sender_id: str, email: str) -> None:
         _attach(db, lead_id, keys)
 
 
+def cancel_outreach(db: sqlite3.Connection, lead_id: int) -> None:
+    db.execute("""
+        UPDATE actions SET status = 'cancelled'
+        WHERE kind IN ('clarify', 'book', 'follow_up') AND status IN ('pending', 'scheduled')
+        AND event_id IN (SELECT event_id FROM events WHERE lead_id = ?)
+    """, (lead_id,))
+
+
 def ingest(path: Path, event: LeadInput) -> int:
     """Return the lead ID only after all intake writes commit together."""
     with _transaction(path) as db:
@@ -140,6 +175,7 @@ def ingest(path: Path, event: LeadInput) -> int:
                 if any(kind == "instagram" for kind, _ in existing) and not existing.issuperset(keys):
                     raise IntakeConflict("New contacts require verification for linked leads")
             db.execute("UPDATE leads SET updated_at = ? WHERE id = ?", (now, lead_id))
+            cancel_outreach(db, lead_id)
 
         _attach(db, lead_id, keys)
         db.execute(
