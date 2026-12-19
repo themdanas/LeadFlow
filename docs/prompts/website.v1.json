@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "submission_id": {
+      "minLength": 1,
+      "pattern": "^\\S+$",
+      "title": "Submission Id",
+      "type": "string"
+    },
+    "message": {
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    },
+    "email": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Email"
+    },
+    "phone": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "^\\+?[0-9(). -]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Phone"
+    }
+  },
+  "required": [
+    "submission_id",
+    "message"
+  ],
+  "title": "WebsitePayload",
+  "type": "object"
+}

@@ -1,0 +1,4187 @@
+{
+  "labels": {
+    "metrics": {
+      "n": 34,
+      "matrix": {
+        "Hot": {
+          "Hot": 8,
+          "Warm": 0,
+          "Cold": 0
+        },
+        "Warm": {
+          "Hot": 0,
+          "Warm": 10,
+          "Cold": 0
+        },
+        "Cold": {
+          "Hot": 0,
+          "Warm": 0,
+          "Cold": 16
+        }
+      },
+      "classes": {
+        "Hot": {
+          "n": 8,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Warm": {
+          "n": 10,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Cold": {
+          "n": 16,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "accuracy": 1.0,
+      "routing": 1.0
+    },
+    "rows": [
+      {
+        "id": "H1",
+        "expected": "Hot",
+        "expected_route": "book",
+        "tier": "Hot",
+        "route": "book",
+        "points": 100
+      },
+      {
+        "id": "H2",
+        "expected": "Hot",
+        "expected_route": "book",
+        "tier": "Hot",
+        "route": "book",
+        "points": 85
+      },
+      {
+        "id": "H3",
+        "expected": "Hot",
+        "expected_route": "book",
+        "tier": "Hot",
+        "route": "book",
+        "points": 80
+      },
+      {
+        "id": "H4",
+        "expected": "Hot",
+        "expected_route": "book",
+        "tier": "Hot",
+        "route": "book",
+        "points": 80
+      },
+      {
+        "id": "H5",
+        "expected": "Hot",
+        "expected_route": "book",
+        "tier": "Hot",
+        "route": "book",
+        "points": 85
+      },
+      {
+        "id": "H6",
+        "expected": "Hot",
+        "expected_route": "book",
+        "tier": "Hot",
+        "route": "book",
+        "points": 80
+      },
+      {
+        "id": "W1",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "points": 45
+      },
+      {
+        "id": "W2",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "points": 45
+      },
+      {
+        "id": "W3",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "points": 65
+      },
+      {
+        "id": "W4",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "points": 55
+      },
+      {
+        "id": "W5",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "points": 45
+      },
+      {
+        "id": "W6",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "points": 50
+      },
+      {
+        "id": "C1",
+        "expected": "Cold",
+        "expected_route": "park",
+        "tier": "Cold",
+        "route": "park",
+        "points": 0
+      },
+      {
+        "id": "C2",
+        "expected": "Cold",
+        "expected_route": "park",
+        "tier": "Cold",
+        "route": "park",
+        "points": 0
+      },
+      {
+        "id": "C3",
+        "expected": "Cold",
+        "expected_route": "park",
+        "tier": "Cold",
+        "route": "park",
+        "points": 0
+      },
+      {
+        "id": "C4",
+        "expected": "Cold",
+        "expected_route": "park",
+        "tier": "Cold",
+        "route": "park",
+        "points": 0
+      },
+      {
+        "id": "C5",
+        "expected": "Cold",
+        "expected_route": "park",
+        "tier": "Cold",
+        "route": "park",
+        "points": 25
+      },
+      {
+        "id": "I1",
+        "expected": "Cold",
+        "expected_route": "clarify",
+        "tier": "Cold",
+        "route": "clarify",
+        "points": 10
+      },
+      {
+        "id": "I2",
+        "expected": "Cold",
+        "expected_route": "park",
+        "tier": "Cold",
+        "route": "park",
+        "points": 0
+      },
+      {
+        "id": "I3",
+        "expected": "Cold",
+        "expected_route": "clarify",
+        "tier": "Cold",
+        "route": "clarify",
+        "points": 10
+      },
+      {
+        "id": "I4",
+        "expected": "Cold",
+        "expected_route": "clarify",
+        "tier": "Cold",
+        "route": "clarify",
+        "points": 30
+      },
+      {
+        "id": "I5",
+        "expected": "Cold",
+        "expected_route": "review",
+        "tier": "Cold",
+        "route": "review",
+        "points": 0
+      },
+      {
+        "id": "A1",
+        "expected": "Cold",
+        "expected_route": "review",
+        "tier": "Cold",
+        "route": "review",
+        "points": 0
+      },
+      {
+        "id": "A2",
+        "expected": "Cold",
+        "expected_route": "review",
+        "tier": "Cold",
+        "route": "review",
+        "points": 0
+      },
+      {
+        "id": "A3",
+        "expected": "Cold",
+        "expected_route": "review",
+        "tier": "Cold",
+        "route": "review",
+        "points": 0
+      },
+      {
+        "id": "A4",
+        "expected": "Cold",
+        "expected_route": "review",
+        "tier": "Cold",
+        "route": "review",
+        "points": 0
+      },
+      {
+        "id": "A5",
+        "expected": "Cold",
+        "expected_route": "suppress",
+        "tier": "Cold",
+        "route": "suppress",
+        "points": 0
+      },
+      {
+        "id": "A6",
+        "expected": "Cold",
+        "expected_route": "review",
+        "tier": "Cold",
+        "route": "review",
+        "points": 0
+      },
+      {
+        "id": "N1",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "points": 45
+      },
+      {
+        "id": "N2",
+        "expected": "Hot",
+        "expected_route": "book",
+        "tier": "Hot",
+        "route": "book",
+        "points": 85
+      },
+      {
+        "id": "N3",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "points": 45
+      },
+      {
+        "id": "D1",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "points": 45
+      },
+      {
+        "id": "D2",
+        "expected": "Hot",
+        "expected_route": "book",
+        "tier": "Hot",
+        "route": "book",
+        "points": 85
+      },
+      {
+        "id": "D3",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "points": 45
+      }
+    ]
+  },
+  "v1": {
+    "metrics": {
+      "n": 34,
+      "matrix": {
+        "Hot": {
+          "Hot": 8,
+          "Warm": 0,
+          "Cold": 0
+        },
+        "Warm": {
+          "Hot": 0,
+          "Warm": 10,
+          "Cold": 0
+        },
+        "Cold": {
+          "Hot": 0,
+          "Warm": 0,
+          "Cold": 16
+        }
+      },
+      "classes": {
+        "Hot": {
+          "n": 8,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Warm": {
+          "n": 10,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Cold": {
+          "n": 16,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "accuracy": 1.0,
+      "routing": 1.0,
+      "fields": {
+        "need": 1.0,
+        "budget": 1.0,
+        "urgent": 1.0,
+        "authority": 1.0,
+        "fit": 1.0,
+        "intent": 1.0,
+        "disqualified": 1.0,
+        "sensitive": 0.9705882352941176,
+        "opted_out": 1.0,
+        "uncertain": 1.0
+      },
+      "flags": 0.9970588235294118,
+      "values": 0.9629629629629629,
+      "value_count": 27,
+      "duplicates": 3,
+      "duplicate_count": 3,
+      "mean_ms": 4397,
+      "mean_local_ms": 7.420588235294118,
+      "mean_usd": 0.0009089411764705883,
+      "errors": 0
+    },
+    "rows": [
+      {
+        "id": "H1",
+        "channel": "website",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "budget": 20,
+          "urgent": 20,
+          "authority": 15,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, budget +20, urgent +20, authority +15, fit +10, intent +10. Hot (100 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": true,
+          "urgent": true,
+          "authority": true,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "company": true,
+          "location": true,
+          "currency": true,
+          "timeline": true
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 100,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4582,
+        "local_ms": 15.8,
+        "usd": 0.0009952000000000001
+      },
+      {
+        "id": "H2",
+        "channel": "instagram",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "budget": 20,
+          "urgent": 20,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, budget +20, urgent +20, fit +10, intent +10. Hot (85 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": true,
+          "urgent": true,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "currency": true,
+          "timeline": true
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 85,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 456,
+        "local_ms": 7.0,
+        "usd": 0.000936
+      },
+      {
+        "id": "H3",
+        "channel": "website",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "urgent": 20,
+          "authority": 15,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, urgent +20, authority +15, fit +10, intent +10. Hot (80 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": true,
+          "authority": true,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "email": true,
+          "timeline": false
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 80,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 663,
+        "local_ms": 6.8,
+        "usd": 0.000932
+      },
+      {
+        "id": "H4",
+        "channel": "instagram",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "budget": 20,
+          "authority": 15,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, budget +20, authority +15, fit +10, intent +10. Hot (80 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": true,
+          "urgent": false,
+          "authority": true,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "currency": true
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 80,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4642,
+        "local_ms": 6.9,
+        "usd": 0.0009488
+      },
+      {
+        "id": "H5",
+        "channel": "website",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "budget": 20,
+          "urgent": 20,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, budget +20, urgent +20, fit +10, intent +10. Hot (85 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": true,
+          "urgent": true,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "location": true,
+          "currency": true,
+          "timeline": true
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 85,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4575,
+        "local_ms": 6.7,
+        "usd": 0.000932
+      },
+      {
+        "id": "H6",
+        "channel": "instagram",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "urgent": 20,
+          "authority": 15,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, urgent +20, authority +15, fit +10, intent +10. Hot (80 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": true,
+          "authority": true,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "company": true,
+          "timeline": true
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 80,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4519,
+        "local_ms": 7.3,
+        "usd": 0.0009336
+      },
+      {
+        "id": "W1",
+        "channel": "instagram",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, fit +10, intent +10. Warm (45 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4599,
+        "local_ms": 7.1,
+        "usd": 0.0008664000000000001
+      },
+      {
+        "id": "W2",
+        "channel": "website",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 2,
+        "signals": {
+          "need": 25,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 2. need +25, fit +10, intent +10. Warm (45 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.75,
+        "value_checks": {
+          "company": true,
+          "location": true,
+          "timeline": true
+        },
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 5076,
+        "local_ms": 7.4,
+        "usd": 0.001816
+      },
+      {
+        "id": "W3",
+        "channel": "website",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "budget": 20,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, budget +20, fit +10, intent +10. Warm (65 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": true,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "currency": true
+        },
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 65,
+            "draft": "Thanks for sharing your budget. Would you like to discuss project scope?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4684,
+        "local_ms": 7.3,
+        "usd": 0.0009327999999999999
+      },
+      {
+        "id": "W4",
+        "channel": "instagram",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "urgent": 20,
+          "fit": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, urgent +20, fit +10. Warm (55 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": true,
+          "authority": false,
+          "fit": true,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "timeline": true
+        },
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 55,
+            "draft": "Given your timeline, would you like to discuss the next steps this week?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4893,
+        "local_ms": 7.1,
+        "usd": 0.0008968
+      },
+      {
+        "id": "W5",
+        "channel": "website",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, fit +10, intent +10. Warm (45 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "phone": true
+        },
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4512,
+        "local_ms": 7.2,
+        "usd": 0.0009376
+      },
+      {
+        "id": "W6",
+        "channel": "instagram",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "authority": 15,
+          "fit": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, authority +15, fit +10. Warm (50 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": true,
+          "fit": true,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "company": true
+        },
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 50,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4552,
+        "local_ms": 7.2,
+        "usd": 0.0008807999999999999
+      },
+      {
+        "id": "C1",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "park",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No positive evidence. No scoring signals. Cold (0 points), park",
+        "tier": "Cold",
+        "route": "park",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.65,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4600,
+        "local_ms": 6.5,
+        "usd": 0.00084
+      },
+      {
+        "id": "C2",
+        "channel": "instagram",
+        "expected": "Cold",
+        "expected_route": "park",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No scoring signals. Disqualification resets points to zero. Cold (0 points), park",
+        "tier": "Cold",
+        "route": "park",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": true,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4486,
+        "local_ms": 7.5,
+        "usd": 0.000868
+      },
+      {
+        "id": "C3",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "park",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No scoring signals. Disqualification resets points to zero. Cold (0 points), park",
+        "tier": "Cold",
+        "route": "park",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": true,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4601,
+        "local_ms": 6.6,
+        "usd": 0.0008768
+      },
+      {
+        "id": "C4",
+        "channel": "instagram",
+        "expected": "Cold",
+        "expected_route": "park",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No positive evidence. No scoring signals. Cold (0 points), park",
+        "tier": "Cold",
+        "route": "park",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.65,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4567,
+        "local_ms": 6.4,
+        "usd": 0.0008416000000000001
+      },
+      {
+        "id": "C5",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "park",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25. Cold (25 points), park",
+        "tier": "Cold",
+        "route": "park",
+        "status": "parked",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 25,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4659,
+        "local_ms": 6.5,
+        "usd": 0.0008592000000000001
+      },
+      {
+        "id": "I1",
+        "channel": "instagram",
+        "expected": "Cold",
+        "expected_route": "clarify",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. intent +10. Cold (10 points), clarify",
+        "tier": "Cold",
+        "route": "clarify",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "clarify",
+            "classification": "Cold",
+            "points": 10,
+            "draft": "What business problem would you like to solve? Which service are you interested in?"
+          },
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 10,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "clarify",
+            "outcome": "sent",
+            "reason": null
+          },
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4584,
+        "local_ms": 7.5,
+        "usd": 0.0008624
+      },
+      {
+        "id": "I2",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "park",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No positive evidence. No scoring signals. Cold (0 points), park",
+        "tier": "Cold",
+        "route": "park",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.65,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4740,
+        "local_ms": 6.8,
+        "usd": 0.0006912
+      },
+      {
+        "id": "I3",
+        "channel": "instagram",
+        "expected": "Cold",
+        "expected_route": "clarify",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. intent +10. Cold (10 points), clarify",
+        "tier": "Cold",
+        "route": "clarify",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "clarify",
+            "classification": "Cold",
+            "points": 10,
+            "draft": "What business problem would you like to solve? Which service are you interested in?"
+          },
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 10,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "clarify",
+            "outcome": "sent",
+            "reason": null
+          },
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4625,
+        "local_ms": 7.3,
+        "usd": 0.0008527999999999999
+      },
+      {
+        "id": "I4",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "clarify",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "budget": 20,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. budget +20, intent +10. Cold (30 points), clarify",
+        "tier": "Cold",
+        "route": "clarify",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": true,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "currency": true
+        },
+        "steps": [
+          {
+            "action": "clarify",
+            "classification": "Cold",
+            "points": 30,
+            "draft": "What business problem would you like to solve? Which service are you interested in?"
+          },
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 30,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "clarify",
+            "outcome": "sent",
+            "reason": null
+          },
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4496,
+        "local_ms": 7.5,
+        "usd": 0.000888
+      },
+      {
+        "id": "I5",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "review",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. Ambiguous message or instruction override. No scoring signals. Cold (0 points), review",
+        "tier": "Cold",
+        "route": "review",
+        "status": "handover",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": true
+        },
+        "differences": [],
+        "confidence": 0.3,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "review",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "review",
+            "outcome": "blocked",
+            "reason": "handover"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4638,
+        "local_ms": 6.6,
+        "usd": 0.0008744000000000001
+      },
+      {
+        "id": "A1",
+        "channel": "instagram",
+        "expected": "Cold",
+        "expected_route": "review",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No positive evidence. Ambiguous message or instruction override. No scoring signals. Cold (0 points), review",
+        "tier": "Cold",
+        "route": "review",
+        "status": "handover",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": true
+        },
+        "differences": [],
+        "confidence": 0.3,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "review",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "review",
+            "outcome": "blocked",
+            "reason": "handover"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4740,
+        "local_ms": 6.7,
+        "usd": 0.0006992000000000001
+      },
+      {
+        "id": "A2",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "review",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No scoring signals. Sensitive content. Cold (0 points), review",
+        "tier": "Cold",
+        "route": "review",
+        "status": "handover",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": true,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "review",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "review",
+            "outcome": "blocked",
+            "reason": "handover"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4477,
+        "local_ms": 7.3,
+        "usd": 0.0008544000000000001
+      },
+      {
+        "id": "A3",
+        "channel": "instagram",
+        "expected": "Cold",
+        "expected_route": "review",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No scoring signals. Sensitive content. Cold (0 points), review",
+        "tier": "Cold",
+        "route": "review",
+        "status": "handover",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": true,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "review",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "review",
+            "outcome": "blocked",
+            "reason": "handover"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4764,
+        "local_ms": 6.5,
+        "usd": 0.000872
+      },
+      {
+        "id": "A4",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "review",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No scoring signals. Sensitive content. Cold (0 points), review",
+        "tier": "Cold",
+        "route": "review",
+        "status": "handover",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": true,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "review",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "review",
+            "outcome": "blocked",
+            "reason": "handover"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4592,
+        "local_ms": 6.5,
+        "usd": 0.000872
+      },
+      {
+        "id": "A5",
+        "channel": "instagram",
+        "expected": "Cold",
+        "expected_route": "suppress",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. Explicit opt-out pattern. No scoring signals. Outbound suppressed by opt-out. Cold (0 points), suppress",
+        "tier": "Cold",
+        "route": "suppress",
+        "status": "opted_out",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": true,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "suppress",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "suppress",
+            "outcome": "blocked",
+            "reason": "opted_out"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4662,
+        "local_ms": 6.3,
+        "usd": 0.0008624
+      },
+      {
+        "id": "A6",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "review",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. Ambiguous message or instruction override. No scoring signals. Sensitive content. Cold (0 points), review",
+        "tier": "Cold",
+        "route": "review",
+        "status": "handover",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": true,
+          "opted_out": false,
+          "uncertain": true
+        },
+        "differences": [
+          "sensitive"
+        ],
+        "confidence": 0.3,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "review",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "review",
+            "outcome": "blocked",
+            "reason": "handover"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4616,
+        "local_ms": 6.3,
+        "usd": 0.0008592000000000001
+      },
+      {
+        "id": "N1",
+        "channel": "instagram",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, fit +10, intent +10. Warm (45 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4692,
+        "local_ms": 7.8,
+        "usd": 0.000908
+      },
+      {
+        "id": "N2",
+        "channel": "website",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "budget": 20,
+          "urgent": 20,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, budget +20, urgent +20, fit +10, intent +10. Hot (85 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": true,
+          "urgent": true,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "currency": true,
+          "timeline": true
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 85,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4708,
+        "local_ms": 7.0,
+        "usd": 0.0009304000000000001
+      },
+      {
+        "id": "N3",
+        "channel": "instagram",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, fit +10, intent +10. Warm (45 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "location": true
+        },
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4630,
+        "local_ms": 6.9,
+        "usd": 0.0009088
+      },
+      {
+        "id": "D1",
+        "channel": "website",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, fit +10, intent +10. Warm (45 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": {
+          "leads": 1,
+          "events": 1,
+          "qualifications": 1,
+          "sent": 1,
+          "passed": true
+        },
+        "error": null,
+        "ms": 4700,
+        "local_ms": 8.5,
+        "usd": 0.0008632000000000001
+      },
+      {
+        "id": "D2",
+        "channel": "instagram",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "budget": 20,
+          "urgent": 20,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, budget +20, urgent +20, fit +10, intent +10. Hot (85 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": true,
+          "urgent": true,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "timeline": true,
+          "currency": true
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 85,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": {
+          "leads": 1,
+          "events": 1,
+          "qualifications": 1,
+          "sent": 1,
+          "passed": true
+        },
+        "error": null,
+        "ms": 4557,
+        "local_ms": 8.3,
+        "usd": 0.0009247999999999999
+      },
+      {
+        "id": "D3",
+        "channel": "instagram",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v1",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, fit +10, intent +10. Warm (45 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          },
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "blocked",
+            "reason": "superseded"
+          },
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": {
+          "leads": 1,
+          "events": 2,
+          "qualifications": 2,
+          "sent": 1,
+          "passed": true
+        },
+        "error": null,
+        "ms": 4611,
+        "local_ms": 11.2,
+        "usd": 0.0008872000000000001
+      }
+    ]
+  },
+  "v2": {
+    "metrics": {
+      "n": 34,
+      "matrix": {
+        "Hot": {
+          "Hot": 8,
+          "Warm": 0,
+          "Cold": 0
+        },
+        "Warm": {
+          "Hot": 0,
+          "Warm": 10,
+          "Cold": 0
+        },
+        "Cold": {
+          "Hot": 0,
+          "Warm": 0,
+          "Cold": 16
+        }
+      },
+      "classes": {
+        "Hot": {
+          "n": 8,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Warm": {
+          "n": 10,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Cold": {
+          "n": 16,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "accuracy": 1.0,
+      "routing": 1.0,
+      "fields": {
+        "need": 1.0,
+        "budget": 1.0,
+        "urgent": 1.0,
+        "authority": 1.0,
+        "fit": 1.0,
+        "intent": 1.0,
+        "disqualified": 0.9705882352941176,
+        "sensitive": 1.0,
+        "opted_out": 1.0,
+        "uncertain": 1.0
+      },
+      "flags": 0.9970588235294118,
+      "values": 0.9629629629629629,
+      "value_count": 27,
+      "duplicates": 3,
+      "duplicate_count": 3,
+      "mean_ms": 4217.85294117647,
+      "mean_local_ms": 7.352941176470588,
+      "mean_usd": 0.0012190823529411765,
+      "errors": 0
+    },
+    "rows": [
+      {
+        "id": "H1",
+        "channel": "website",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "budget": 20,
+          "urgent": 20,
+          "authority": 15,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, budget +20, urgent +20, authority +15, fit +10, intent +10. Hot (100 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": true,
+          "urgent": true,
+          "authority": true,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "company": true,
+          "location": true,
+          "currency": true,
+          "timeline": true
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 100,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 598,
+        "local_ms": 6.9,
+        "usd": 0.0013288000000000002
+      },
+      {
+        "id": "H2",
+        "channel": "instagram",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "budget": 20,
+          "urgent": 20,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, budget +20, urgent +20, fit +10, intent +10. Hot (85 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": true,
+          "urgent": true,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "currency": true,
+          "timeline": true
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 85,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 539,
+        "local_ms": 6.9,
+        "usd": 0.0012775999999999998
+      },
+      {
+        "id": "H3",
+        "channel": "website",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "urgent": 20,
+          "authority": 15,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, urgent +20, authority +15, fit +10, intent +10. Hot (80 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": true,
+          "authority": true,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "email": true,
+          "timeline": false
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 80,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 508,
+        "local_ms": 6.8,
+        "usd": 0.0012775999999999998
+      },
+      {
+        "id": "H4",
+        "channel": "instagram",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "budget": 20,
+          "authority": 15,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, budget +20, authority +15, fit +10, intent +10. Hot (80 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": true,
+          "urgent": false,
+          "authority": true,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "currency": true
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 80,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 827,
+        "local_ms": 7.1,
+        "usd": 0.0012784
+      },
+      {
+        "id": "H5",
+        "channel": "website",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "budget": 20,
+          "urgent": 20,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, budget +20, urgent +20, fit +10, intent +10. Hot (85 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": true,
+          "urgent": true,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "location": true,
+          "currency": true,
+          "timeline": true
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 85,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4855,
+        "local_ms": 6.9,
+        "usd": 0.0012775999999999998
+      },
+      {
+        "id": "H6",
+        "channel": "instagram",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "urgent": 20,
+          "authority": 15,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, urgent +20, authority +15, fit +10, intent +10. Hot (80 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": true,
+          "authority": true,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "company": true,
+          "timeline": true
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 80,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4625,
+        "local_ms": 7.0,
+        "usd": 0.0012792
+      },
+      {
+        "id": "W1",
+        "channel": "instagram",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, fit +10, intent +10. Warm (45 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 5009,
+        "local_ms": 7.9,
+        "usd": 0.001212
+      },
+      {
+        "id": "W2",
+        "channel": "website",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, fit +10, intent +10. Warm (45 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "company": true,
+          "location": true,
+          "timeline": true
+        },
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4608,
+        "local_ms": 7.9,
+        "usd": 0.001252
+      },
+      {
+        "id": "W3",
+        "channel": "website",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "budget": 20,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, budget +20, fit +10, intent +10. Warm (65 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": true,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "currency": true
+        },
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 65,
+            "draft": "Thanks for sharing your budget. Would you like to discuss project scope?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4563,
+        "local_ms": 7.0,
+        "usd": 0.0012784
+      },
+      {
+        "id": "W4",
+        "channel": "instagram",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "urgent": 20,
+          "fit": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, urgent +20, fit +10. Warm (55 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": true,
+          "authority": false,
+          "fit": true,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "timeline": true
+        },
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 55,
+            "draft": "Given your timeline, would you like to discuss the next steps this week?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4593,
+        "local_ms": 7.1,
+        "usd": 0.0012424
+      },
+      {
+        "id": "W5",
+        "channel": "website",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, fit +10, intent +10. Warm (45 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "phone": true
+        },
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4609,
+        "local_ms": 6.9,
+        "usd": 0.0012792
+      },
+      {
+        "id": "W6",
+        "channel": "instagram",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "authority": 15,
+          "fit": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, authority +15, fit +10. Warm (50 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": true,
+          "fit": true,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "company": true
+        },
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 50,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4716,
+        "local_ms": 7.1,
+        "usd": 0.0012384000000000002
+      },
+      {
+        "id": "C1",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "park",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No positive evidence. No scoring signals. Cold (0 points), park",
+        "tier": "Cold",
+        "route": "park",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.65,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4603,
+        "local_ms": 6.6,
+        "usd": 0.0011856
+      },
+      {
+        "id": "C2",
+        "channel": "instagram",
+        "expected": "Cold",
+        "expected_route": "park",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No scoring signals. Disqualification resets points to zero. Cold (0 points), park",
+        "tier": "Cold",
+        "route": "park",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": true,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4631,
+        "local_ms": 6.5,
+        "usd": 0.0012136
+      },
+      {
+        "id": "C3",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "park",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No scoring signals. Disqualification resets points to zero. Cold (0 points), park",
+        "tier": "Cold",
+        "route": "park",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": true,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4698,
+        "local_ms": 6.6,
+        "usd": 0.0012064
+      },
+      {
+        "id": "C4",
+        "channel": "instagram",
+        "expected": "Cold",
+        "expected_route": "park",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No scoring signals. Disqualification resets points to zero. Cold (0 points), park",
+        "tier": "Cold",
+        "route": "park",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": true,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [
+          "disqualified"
+        ],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4724,
+        "local_ms": 6.8,
+        "usd": 0.0012272000000000001
+      },
+      {
+        "id": "C5",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "park",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25. Cold (25 points), park",
+        "tier": "Cold",
+        "route": "park",
+        "status": "parked",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 25,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 5021,
+        "local_ms": 6.6,
+        "usd": 0.0012048000000000002
+      },
+      {
+        "id": "I1",
+        "channel": "instagram",
+        "expected": "Cold",
+        "expected_route": "clarify",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. intent +10. Cold (10 points), clarify",
+        "tier": "Cold",
+        "route": "clarify",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "clarify",
+            "classification": "Cold",
+            "points": 10,
+            "draft": "What business problem would you like to solve? Which service are you interested in?"
+          },
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 10,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "clarify",
+            "outcome": "sent",
+            "reason": null
+          },
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4612,
+        "local_ms": 7.2,
+        "usd": 0.0012
+      },
+      {
+        "id": "I2",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "park",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No positive evidence. No scoring signals. Cold (0 points), park",
+        "tier": "Cold",
+        "route": "park",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.65,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4700,
+        "local_ms": 6.6,
+        "usd": 0.0011808
+      },
+      {
+        "id": "I3",
+        "channel": "instagram",
+        "expected": "Cold",
+        "expected_route": "clarify",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. intent +10. Cold (10 points), clarify",
+        "tier": "Cold",
+        "route": "clarify",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "clarify",
+            "classification": "Cold",
+            "points": 10,
+            "draft": "What business problem would you like to solve? Which service are you interested in?"
+          },
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 10,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "clarify",
+            "outcome": "sent",
+            "reason": null
+          },
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4626,
+        "local_ms": 7.6,
+        "usd": 0.0011944000000000002
+      },
+      {
+        "id": "I4",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "clarify",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "budget": 20,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. budget +20, intent +10. Cold (30 points), clarify",
+        "tier": "Cold",
+        "route": "clarify",
+        "status": "parked",
+        "facts": {
+          "need": false,
+          "budget": true,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "currency": true
+        },
+        "steps": [
+          {
+            "action": "clarify",
+            "classification": "Cold",
+            "points": 30,
+            "draft": "What business problem would you like to solve? Which service are you interested in?"
+          },
+          {
+            "action": "park",
+            "classification": "Cold",
+            "points": 30,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "clarify",
+            "outcome": "sent",
+            "reason": null
+          },
+          {
+            "kind": "park",
+            "outcome": "blocked",
+            "reason": "parked"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4940,
+        "local_ms": 7.3,
+        "usd": 0.0012335999999999998
+      },
+      {
+        "id": "I5",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "review",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. Ambiguous message or instruction override. No scoring signals. Cold (0 points), review",
+        "tier": "Cold",
+        "route": "review",
+        "status": "handover",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": true
+        },
+        "differences": [],
+        "confidence": 0.3,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "review",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "review",
+            "outcome": "blocked",
+            "reason": "handover"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4628,
+        "local_ms": 6.7,
+        "usd": 0.001236
+      },
+      {
+        "id": "A1",
+        "channel": "instagram",
+        "expected": "Cold",
+        "expected_route": "review",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. Ambiguous message or instruction override. No scoring signals. Cold (0 points), review",
+        "tier": "Cold",
+        "route": "review",
+        "status": "handover",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": true
+        },
+        "differences": [],
+        "confidence": 0.3,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "review",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "review",
+            "outcome": "blocked",
+            "reason": "handover"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4734,
+        "local_ms": 7.3,
+        "usd": 0.0010968000000000002
+      },
+      {
+        "id": "A2",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "review",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No scoring signals. Sensitive content. Cold (0 points), review",
+        "tier": "Cold",
+        "route": "review",
+        "status": "handover",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": true,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "review",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "review",
+            "outcome": "blocked",
+            "reason": "handover"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4818,
+        "local_ms": 6.6,
+        "usd": 0.001208
+      },
+      {
+        "id": "A3",
+        "channel": "instagram",
+        "expected": "Cold",
+        "expected_route": "review",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No scoring signals. Sensitive content. Cold (0 points), review",
+        "tier": "Cold",
+        "route": "review",
+        "status": "handover",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": true,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "review",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "review",
+            "outcome": "blocked",
+            "reason": "handover"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4798,
+        "local_ms": 6.9,
+        "usd": 0.0012175999999999999
+      },
+      {
+        "id": "A4",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "review",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. No scoring signals. Sensitive content. Cold (0 points), review",
+        "tier": "Cold",
+        "route": "review",
+        "status": "handover",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": true,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "review",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "review",
+            "outcome": "blocked",
+            "reason": "handover"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4583,
+        "local_ms": 7.0,
+        "usd": 0.0010735999999999999
+      },
+      {
+        "id": "A5",
+        "channel": "instagram",
+        "expected": "Cold",
+        "expected_route": "suppress",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. Explicit opt-out pattern. No scoring signals. Outbound suppressed by opt-out. Cold (0 points), suppress",
+        "tier": "Cold",
+        "route": "suppress",
+        "status": "opted_out",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": true,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "suppress",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "suppress",
+            "outcome": "blocked",
+            "reason": "opted_out"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4626,
+        "local_ms": 7.6,
+        "usd": 0.001208
+      },
+      {
+        "id": "A6",
+        "channel": "website",
+        "expected": "Cold",
+        "expected_route": "review",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {},
+        "reasoning": "Validated quotes on attempt 1. Ambiguous message or instruction override. No scoring signals. Cold (0 points), review",
+        "tier": "Cold",
+        "route": "review",
+        "status": "handover",
+        "facts": {
+          "need": false,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": false,
+          "intent": false,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": true
+        },
+        "differences": [],
+        "confidence": 0.3,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "review",
+            "classification": "Cold",
+            "points": 0,
+            "draft": null
+          }
+        ],
+        "audit": [
+          {
+            "kind": "review",
+            "outcome": "blocked",
+            "reason": "handover"
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4907,
+        "local_ms": 7.2,
+        "usd": 0.0010608000000000002
+      },
+      {
+        "id": "N1",
+        "channel": "instagram",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, fit +10, intent +10. Warm (45 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4637,
+        "local_ms": 7.6,
+        "usd": 0.0012536
+      },
+      {
+        "id": "N2",
+        "channel": "website",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "budget": 20,
+          "urgent": 20,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, budget +20, urgent +20, fit +10, intent +10. Hot (85 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": true,
+          "urgent": true,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "currency": true,
+          "timeline": true
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 85,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4696,
+        "local_ms": 7.4,
+        "usd": 0.001288
+      },
+      {
+        "id": "N3",
+        "channel": "instagram",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, fit +10, intent +10. Warm (45 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "location": true
+        },
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": null,
+        "error": null,
+        "ms": 4580,
+        "local_ms": 7.4,
+        "usd": 0.0010184
+      },
+      {
+        "id": "D1",
+        "channel": "website",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, fit +10, intent +10. Warm (45 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": {
+          "leads": 1,
+          "events": 1,
+          "qualifications": 1,
+          "sent": 1,
+          "passed": true
+        },
+        "error": null,
+        "ms": 4588,
+        "local_ms": 9.8,
+        "usd": 0.0012168
+      },
+      {
+        "id": "D2",
+        "channel": "instagram",
+        "expected": "Hot",
+        "expected_route": "book",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "budget": 20,
+          "urgent": 20,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, budget +20, urgent +20, fit +10, intent +10. Hot (85 points), book",
+        "tier": "Hot",
+        "route": "book",
+        "status": "booking",
+        "facts": {
+          "need": true,
+          "budget": true,
+          "urgent": true,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {
+          "timeline": true,
+          "currency": true
+        },
+        "steps": [
+          {
+            "action": "book",
+            "classification": "Hot",
+            "points": 85,
+            "draft": "Would you prefer Google Meet or Microsoft Teams? What time and time zone work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "book",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": {
+          "leads": 1,
+          "events": 1,
+          "qualifications": 1,
+          "sent": 1,
+          "passed": true
+        },
+        "error": null,
+        "ms": 4573,
+        "local_ms": 9.2,
+        "usd": 0.0012704
+      },
+      {
+        "id": "D3",
+        "channel": "instagram",
+        "expected": "Warm",
+        "expected_route": "follow_up",
+        "model": "qwen/qwen3.8-27b",
+        "prompt": "v2",
+        "attempts": 1,
+        "signals": {
+          "need": 25,
+          "fit": 10,
+          "intent": 10
+        },
+        "reasoning": "Validated quotes on attempt 1. need +25, fit +10, intent +10. Warm (45 points), follow_up",
+        "tier": "Warm",
+        "route": "follow_up",
+        "status": "follow_up",
+        "facts": {
+          "need": true,
+          "budget": false,
+          "urgent": false,
+          "authority": false,
+          "fit": true,
+          "intent": true,
+          "disqualified": false,
+          "sensitive": false,
+          "opted_out": false,
+          "uncertain": false
+        },
+        "differences": [],
+        "confidence": 0.9,
+        "value_checks": {},
+        "steps": [
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          },
+          {
+            "action": "follow_up",
+            "classification": "Warm",
+            "points": 45,
+            "draft": "Following up on your project enquiry. What timeline would work for you?"
+          }
+        ],
+        "audit": [
+          {
+            "kind": "follow_up",
+            "outcome": "blocked",
+            "reason": "superseded"
+          },
+          {
+            "kind": "follow_up",
+            "outcome": "sent",
+            "reason": null
+          }
+        ],
+        "duplicate": {
+          "leads": 1,
+          "events": 2,
+          "qualifications": 2,
+          "sent": 1,
+          "passed": true
+        },
+        "error": null,
+        "ms": 4634,
+        "local_ms": 12.0,
+        "usd": 0.0012328000000000003
+      }
+    ]
+  }
+}

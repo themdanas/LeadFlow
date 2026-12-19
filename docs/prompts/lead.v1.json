@@ -1,0 +1,70 @@
+{
+  "properties": {
+    "source": {
+      "enum": [
+        "instagram",
+        "website"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "event_id": {
+      "minLength": 1,
+      "pattern": "^\\S+$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "message": {
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    },
+    "instagram_sender_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Instagram Sender Id"
+    },
+    "email": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Email"
+    },
+    "phone": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "^\\+?[0-9(). -]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Phone"
+    }
+  },
+  "required": [
+    "source",
+    "event_id",
+    "message"
+  ],
+  "title": "LeadInput",
+  "type": "object"
+}

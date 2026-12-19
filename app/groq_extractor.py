@@ -1,6 +1,7 @@
 """Bounded Groq calls. The model can only propose excerpts."""
 import json
 import os
+from collections.abc import Callable
 
 from groq import APIConnectionError, APIError, APITimeoutError, BadRequestError, Groq
 from pydantic import ValidationError
@@ -19,7 +20,8 @@ def configured_client() -> Groq:
     return Groq(api_key=key, timeout=TIMEOUT_SECONDS, max_retries=0)
 
 
-def extract(client: Groq, message: str, *, model: str, version: str = "v2") -> Qualification:
+def extract(client: Groq, message: str, *, model: str, version: str = "v2",
+            usage: Callable[[int, int], None] | None = None) -> Qualification:
     system = PROMPTS[version]
     error = None
     used_model = model
@@ -34,6 +36,8 @@ def extract(client: Groq, message: str, *, model: str, version: str = "v2") -> Q
                     {"role": "user", "content": json.dumps({"message": message}, ensure_ascii=False)},
                 ],
             )
+            if usage and response.usage:
+                usage(response.usage.prompt_tokens, response.usage.completion_tokens)
             used_model = response.model or model
             content = response.choices[0].message.content if response.choices else None
             data = Extraction.model_validate_json(content or "", context={"message": message})
