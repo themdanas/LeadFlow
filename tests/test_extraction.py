@@ -165,6 +165,8 @@ def test_pending_replay_and_failure(tmp_path: Path):
         assert failed["status"] == "failed" and failed["error"] == "timeout"
         assert failed["recommended_action"] == "review" and failed["suppress_outbound"]
         assert failed["extraction"] is None and failed["confidence"] == 0
+        assert tuple(db.execute("SELECT kind, attempts, reason FROM error_queue").fetchone()) == (
+            "extract_facts", 2, "timeout")
 
 
 def test_concurrent_claim_and_rollback(tmp_path: Path):

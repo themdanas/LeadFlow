@@ -84,6 +84,20 @@ The worker allows one regeneration for invalid output or one retry for timeout o
 
 Keep each message qualification intact. Process turns in intake order per lead and combine positive Boolean facts during an active conversation. Reuse `policy.decide` on the combined facts. A parked lead starts fresh on a new enquiry. Corrections cannot reliably retract earlier evidence with this Boolean schema.
 
-Ask one round of one or two questions for missing need or fit. After a reply or 24 hours, disable further clarification and score the available evidence. Hot opens a Meet or Teams conversation. Warm schedules a follow-up after 24 hours. Cold parks unless the policy requests clarification or safety intervention. These demo timers start at routing time and advance on command. Phase 6 should anchor reply deadlines to actual delivery.
+Ask one round of one or two questions for missing need or fit. After a reply or 24 hours, disable further clarification and score the available evidence. Hot opens a Meet or Teams conversation. Warm schedules a follow-up after 24 hours. Cold parks unless the policy requests clarification or safety intervention. The follow-up timer starts at routing. The clarification deadline starts on simulated delivery. Both advance on command.
 
 Ingestion cancels stale outreach before extraction. Unprocessed replies block timers and booking confirmation. Booking and handover cancel scheduled and pending outreach. Booked, opted-out and human-owned leads cannot resume automated outreach. Sensitive or uncertain turns queue human review, including after opt-out. Local operator events are synthetic. Each event gets one lifecycle step, with state changes and actions committed together. No delivery or calendar integration runs here.
+
+## ADR-005 — Simulated delivery
+
+Only clarification, booking invitations and due follow-ups are eligible. Each attempt checks current lead state, newer events, policy, a matching approved template and contact presence. The demo caps successful sends at three per lead in a rolling 24 hours. Blocks are terminal for that action. Human review remains internal. A failed or blocked clarification never starts a reply timer.
+
+One SQLite transaction commits simulated receipts, status, audit and any error queue entries. Transient failures retry after one minute, then two minutes. The third failure ends automatic processing and queues the action for manual review. Run the command again to process due retries. There is no background scheduler.
+
+Attempt zero records a block or cancellation without a provider call. The masked view omits message text, contacts, excerpts and upstream IDs. The underlying intake database still contains synthetic plaintext. Contact presence does not establish deliverability. SQLite makes simulated receipts atomic. A real provider would require separate idempotency and reconciliation for uncertain sends.
+
+## ADR-006 — Submission checks and reproducibility
+
+Pair a captured provider run with an offline workflow replay. This preserves model evidence while allowing a reviewer to rerun the whole local path without credentials. The dataset and prompts share a digest. Token usage is measured at the adapter, including any completion rejected during validation.
+
+The candidate brief requires failure handling beyond delivery. An exhausted extraction now creates an error queue entry alongside the review fallback. Webhook intake retries a SQLite operational failure once after 50 ms. A second failure returns 503 and records a hashed event key, attempt count and timestamp in a separate SQLite file ending in `.failures`. Operators compare the key to the SHA-256 of the source-prefixed ID and replay the original event from the source. The reconciliation file contains no payload and retains failure history after recovery. It is best effort if the disk itself is unavailable. This does not replace a durable upstream queue.

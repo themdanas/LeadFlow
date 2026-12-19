@@ -1,5 +1,6 @@
 """Transactional intake for the synthetic webhook demo."""
 import sqlite3
+from hashlib import sha256
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime
@@ -12,6 +13,18 @@ from app.schemas import LeadInput
 
 class IntakeConflict(Exception):
     """The event or its identities disagree with existing records."""
+
+
+def record_intake_failure(path: Path, event_id: str) -> None:
+    """A failed transaction has no event row. Keep a separate reconciliation key."""
+    sidecar = path.with_name(path.name + ".failures")
+    with closing(sqlite3.connect(sidecar)) as db, db:
+        db.execute("""CREATE TABLE IF NOT EXISTS failed_intake (
+                      event_key TEXT PRIMARY KEY, attempts INTEGER, last_failed_at TEXT)""")
+        db.execute("""INSERT INTO failed_intake VALUES (?, 2, ?)
+                      ON CONFLICT(event_key) DO UPDATE SET attempts = attempts + 2,
+                      last_failed_at = excluded.last_failed_at""",
+                   (sha256(event_id.encode()).hexdigest(), datetime.now(UTC).isoformat()))
 
 
 def initialize(path: Path) -> None:
@@ -77,6 +90,36 @@ def initialize(path: Path) -> None:
                 draft TEXT,
                 due_at TEXT
             );
+            CREATE TABLE IF NOT EXISTS delivery_audit (
+                id INTEGER PRIMARY KEY,
+                event_id TEXT NOT NULL REFERENCES events(event_id),
+                kind TEXT NOT NULL,
+                attempt INTEGER NOT NULL,
+                outcome TEXT NOT NULL,
+                reason TEXT,
+                recorded_at TEXT NOT NULL,
+                retry_at TEXT,
+                UNIQUE (event_id, kind, attempt)
+            );
+            CREATE TABLE IF NOT EXISTS error_queue (
+                event_id TEXT NOT NULL,
+                kind TEXT NOT NULL,
+                attempts INTEGER NOT NULL,
+                reason TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                PRIMARY KEY (event_id, kind),
+                FOREIGN KEY (event_id, kind) REFERENCES actions(event_id, kind)
+            );
+            CREATE VIEW IF NOT EXISTS masked_delivery_audit AS
+                SELECT a.id, s.lead_id, e.source, '[redacted]' AS masked_input,
+                       s.facts AS extracted_flags, s.classification, s.points,
+                       q.model_version, q.prompt_version, a.kind, a.attempt,
+                       a.outcome, a.reason, a.recorded_at, a.retry_at
+                FROM delivery_audit a JOIN lifecycle_steps s USING (event_id)
+                JOIN events e USING (event_id)
+                LEFT JOIN qualifications q ON q.event_id = CASE
+                    WHEN e.source = 'lifecycle' AND e.event_id LIKE 'timeout:%'
+                    THEN substr(e.event_id, 9) ELSE e.event_id END;
         """)
 
 
@@ -133,12 +176,17 @@ def link_verified_email(path: Path, *, sender_id: str, email: str) -> None:
         _attach(db, lead_id, keys)
 
 
-def cancel_outreach(db: sqlite3.Connection, lead_id: int) -> None:
-    db.execute("""
+def cancel_outreach(db: sqlite3.Connection, lead_id: int, timestamp: str) -> None:
+    cancelled = db.execute("""
         UPDATE actions SET status = 'cancelled'
         WHERE kind IN ('clarify', 'book', 'follow_up') AND status IN ('pending', 'scheduled')
         AND event_id IN (SELECT event_id FROM events WHERE lead_id = ?)
-    """, (lead_id,))
+        RETURNING event_id, kind
+    """, (lead_id,)).fetchall()
+    db.executemany("""
+        INSERT INTO delivery_audit (event_id, kind, attempt, outcome, reason, recorded_at)
+        VALUES (?, ?, 0, 'blocked', 'superseded', ?)
+    """, [(event_id, kind, timestamp) for event_id, kind in cancelled])
 
 
 def ingest(path: Path, event: LeadInput) -> int:
@@ -175,7 +223,7 @@ def ingest(path: Path, event: LeadInput) -> int:
                 if any(kind == "instagram" for kind, _ in existing) and not existing.issuperset(keys):
                     raise IntakeConflict("New contacts require verification for linked leads")
             db.execute("UPDATE leads SET updated_at = ? WHERE id = ?", (now, lead_id))
-            cancel_outreach(db, lead_id)
+            cancel_outreach(db, lead_id, now)
 
         _attach(db, lead_id, keys)
         db.execute(

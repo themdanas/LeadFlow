@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from app.delivery import deliver
 from app.extraction import Extraction, qualify
 from app.lifecycle import confirm, process_ready
 from app.schemas import LeadInput
@@ -103,11 +104,12 @@ def test_reply_combines_evidence_and_cancels_timeout(path: Path):
 def test_timeout_conservative_and_idempotent(path: Path, message, target, action):
     send(path, message)
     step(path)
+    assert deliver(path, now=START)["sent"] == 1
     assert process_ready(path, now=START + DAY - timedelta(seconds=1)) == 0
     assert process_ready(path, now=START + DAY) == 1
     assert state(path)[:2] == (target, action)
     assert process_ready(path, now=START + DAY) == 0
-    assert tasks(path)[0] == ("clarify", "cancelled")
+    assert tasks(path)[0] == ("clarify", "sent")
     assert rows(path, "SELECT count(*) FROM events WHERE source='lifecycle'") == [(1,)]
 
 

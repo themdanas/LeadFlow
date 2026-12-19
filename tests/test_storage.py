@@ -90,3 +90,37 @@ def test_new_contact_on_matching_submission_becomes_searchable(client: TestClien
     assert client.post(WEB, json=third).status_code == 200
     with closing(sqlite3.connect(client.app.state.database)) as db:
         assert counts(db) == (1, 2, 3, 1, 3)
+
+
+def test_transient_intake_error_recovers(client, monkeypatch):
+    from app import webhooks
+
+    calls = []
+
+    def flaky(path, event):
+        calls.append(event.event_id)
+        if len(calls) == 1:
+            raise sqlite3.OperationalError("busy")
+        return ingest(path, event)
+
+    monkeypatch.setattr(webhooks, "ingest", flaky)
+    assert client.post(WEB, json=FORM).status_code == 200
+    assert calls == ["website:1", "website:1"]
+    with closing(sqlite3.connect(client.app.state.database)) as db:
+        assert counts(db) == (1, 1, 1, 1, 1)
+
+
+def test_persistent_intake_error_masks_reconciliation_key(client, monkeypatch):
+    from app import webhooks
+
+    def fail(path, event):
+        raise sqlite3.OperationalError("offline")
+
+    monkeypatch.setattr(webhooks, "ingest", fail)
+    for _ in range(2):
+        assert client.post(WEB, json=FORM).status_code == 503
+    path = client.app.state.database
+    with closing(sqlite3.connect(path.with_name(path.name + ".failures"))) as db:
+        records = db.execute("SELECT * FROM failed_intake").fetchall()
+        assert len(records) == 1 and records[0][1] == 4
+        assert FORM["email"] not in str(records) and "website:1" not in str(records)

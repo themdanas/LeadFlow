@@ -48,6 +48,10 @@ def _finish(path: Path, event_id: str, result: Qualification) -> None:
         db.execute("""UPDATE actions SET status = ?
                       WHERE event_id = ? AND kind = 'extract_facts'""",
                    ("failed" if result.error else "completed", event_id))
+        if result.error:
+            db.execute("""INSERT INTO error_queue (event_id, kind, attempts, reason, created_at)
+                          VALUES (?, 'extract_facts', ?, ?, ?)""",
+                       (event_id, result.attempts, result.error, datetime.now(UTC).isoformat()))
 
 
 def process_pending(path: Path, run: Callable[[str], Qualification]) -> tuple[int, int]:

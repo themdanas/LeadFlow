@@ -74,9 +74,9 @@ def _apply(db: sqlite3.Connection, lead_id: int, event_id: str, trigger: str,
     # End clarification after one round, even if the reply is incomplete.
     decision = decide(facts, timed_out=state == "awaiting_reply")
     target, action = route(state, decision["action"], trigger)
-    due = (now + WAIT).isoformat() if action in {"clarify", "follow_up"} else None
+    due = (now + WAIT).isoformat() if action == "follow_up" else None
     timestamp = now.isoformat()
-    cancel_outreach(db, lead_id)
+    cancel_outreach(db, lead_id, timestamp)
     if trigger != "message":
         db.execute("INSERT INTO events (event_id, lead_id, source, payload, received_at) VALUES (?, ?, ?, ?, ?)",
                    (event_id, lead_id, "lifecycle", json.dumps({"trigger": trigger}), timestamp))
@@ -85,6 +85,10 @@ def _apply(db: sqlite3.Connection, lead_id: int, event_id: str, trigger: str,
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     """, (event_id, lead_id, json.dumps(asdict(facts)), decision["tier"], decision["points"],
           action, draft(action, facts), due))
+    if action in {"suppress", "review", "hold", "park"}:
+        db.execute("""INSERT INTO delivery_audit
+                      (event_id, kind, attempt, outcome, reason, recorded_at)
+                      VALUES (?, ?, 0, 'blocked', ?, ?)""", (event_id, action, target, timestamp))
     if state != target:
         db.execute("""INSERT INTO transitions (event_id, from_status, to_status, changed_at)
                       VALUES (?, ?, ?, ?)""", (event_id, state, target, timestamp))
@@ -113,7 +117,7 @@ def process_ready(path: Path, *, now: datetime | None = None) -> int:
         for lead_id, event_id, raw in rows:
             if raw is None:
                 blocked.add(lead_id)
-                cancel_outreach(db, lead_id)
+                cancel_outreach(db, lead_id, now.isoformat())
             if lead_id in blocked:
                 continue
             _apply(db, lead_id, event_id, "message", now, Facts(**json.loads(raw)))
@@ -121,7 +125,8 @@ def process_ready(path: Path, *, now: datetime | None = None) -> int:
 
         timers = db.execute("""
             SELECT s.lead_id, s.event_id, s.action FROM lifecycle_steps s
-            WHERE s.due_at <= ? AND s.rowid IN
+            JOIN actions a ON a.event_id = s.event_id AND a.kind = s.action
+            WHERE s.due_at <= ? AND (s.action = 'follow_up' OR a.status = 'sent') AND s.rowid IN
                 (SELECT max(rowid) FROM lifecycle_steps GROUP BY lead_id)
         """, (now.isoformat(),)).fetchall()
         for lead_id, event_id, action in timers:
