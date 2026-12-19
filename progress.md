@@ -115,4 +115,10 @@ Both prompts matched 34 tiers and first routes, including 8 of 8 Hot leads. Each
 
 Checked the original candidate DOCX. Added the [README](README.md), workflow diagram, versioned [prompt and schema pack](docs/PROMPTS.md), [rubric](docs/SCORING.md), [PRD](docs/PRD.md), [reflection](docs/REFLECTION.md) and [3:37 narrated demo](docs/leadflow-demo.mp4) with [captions](docs/leadflow-demo.srt). Closed failure-handling gaps for exhausted extraction and failed intake in [ADR-006](docs/DECISIONS.md).
 
-Installed the pinned requirements in a fresh Python 3.12 environment. Dependency checks passed. Ran the full suite in the project and from the extracted ZIP with 102 tests and 10 subtests passing. One Starlette HTTPX deprecation warning remains. Verified the offline replay, local document links and video decoding. The existing repository was anonymously accessible. Publication of this revision, public video verification and the employer form remain pending.
+Installed the pinned requirements in a fresh Python 3.12 environment. Dependency checks passed. Ran the full suite in the project and from the extracted ZIP with 102 tests and 10 subtests passing. One Starlette HTTPX deprecation warning remains. Verified the offline replay, local document links and video decoding. The existing repository was anonymously accessible. The public deployment is recorded below.
+
+## Public deployment
+
+[Interactive demo](https://themdanas.github.io/LeadFlow/) · [Video](https://themdanas.github.io/LeadFlow/leadflow-demo.mp4) · [Source](https://github.com/themdanas/LeadFlow)
+
+GitHub Pages serves the docs folder on main. The browser uses recorded synthetic extractions and a generated policy lookup. The Groq client and SQLite database stay local. Anonymous requests for HTML, CSS, JavaScript, data, WebVTT and MP4 returned 200 and matched local bytes. The suite passed 103 tests and 10 subtests with one existing deprecation warning. Tested scoring, opt-out, navigation and reset with a simulated DOM across all 68 case and prompt pairs. Visual browser verification was unavailable. The employer form has not been submitted.

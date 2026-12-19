@@ -1,6 +1,6 @@
 # LeadFlow Implementation Plan
 
-Use synthetic leads throughout. Phases 1 through 7 and the local Phase 8 package are verified in the [progress notes](progress.md). Public release and submission remain pending.
+Use synthetic leads throughout. Phases 1 through 7 and the local Phase 8 package are verified in the [progress notes](progress.md). The public demo and video are live. Employer submission remains pending.
 
 - [x] **1. Establish baseline scoring and routing.** Run labelled facts directly through the deterministic scoring, classification and routing rules. Retain fixtures with the expected class and route so later changes can be checked against the baseline.
 
@@ -18,4 +18,4 @@ Use synthetic leads throughout. Phases 1 through 7 and the local Phase 8 package
 
 - [x] **8. Verify and package the submission locally.** Check deliverables against the original assignment. Follow the documented setup from a clean environment, run the tests and record a demo using synthetic leads. Verify package links and distinguish simulated integrations from live checks.
 
-- [ ] **External submission.** Publish the reviewed revision and video, check anonymous access to the published artifacts, and submit links via the employer form.
+- [ ] **External submission.** Submit the verified public links via the employer form.
