@@ -88,4 +88,31 @@ sqlite3 leadflow.sqlite3 'SELECT lead_id, event_id, classification, points, acti
 
 For a synthetic lead with ID 1, use `.ldenv/bin/python -m app.lifecycle --booked 1` to confirm an active invitation or follow-up, or `.ldenv/bin/python -m app.lifecycle --handover 1` to assign human review. Substitute the actual lead ID. Webhooks cannot confirm bookings.
 
-Ran `.ldenv/bin/python -m pytest -q` with 79 passing tests and 10 passing subtests. The existing Starlette HTTPX warning remains. The 13 new tests use synthetic messages, mocked qualification, temporary SQLite and a controlled clock. They cover replies, deadlines, safety, trusted confirmations, cancellation, replay and rollback. No messages or calendar invitations were sent. See [ADR-004](docs/DECISIONS.md) for assumptions. Phase 6 delivery remains pending.
+Ran `.ldenv/bin/python -m pytest -q` with 79 passing tests and 10 passing subtests. The existing Starlette HTTPX warning remains. The 13 new tests use synthetic messages, mocked qualification, temporary SQLite and a controlled clock. They cover replies, deadlines, safety, trusted confirmations, cancellation, replay and rollback. No messages or calendar invitations were sent. See [ADR-004](docs/DECISIONS.md) for assumptions.
+
+## Phase 6 — Simulated delivery and failure handling
+
+After the worker routes synthetic messages, run the following commands to advance timers, simulate one pass over eligible outreach and inspect outcomes.
+
+```bash
+.ldenv/bin/python -m app.lifecycle
+.ldenv/bin/python -m app.delivery --mode success
+sqlite3 leadflow.sqlite3 'SELECT lead_id, kind, attempt, outcome, reason, retry_at FROM masked_delivery_audit ORDER BY id;'
+sqlite3 leadflow.sqlite3 'SELECT kind, attempts, reason, created_at FROM error_queue;'
+```
+
+For failure demos, choose `--mode transient` (first attempt fails) or `--mode persistent` (every attempt fails) on each pass. Repeat after one minute and then two more minutes if needed. For immediate verification run `.ldenv/bin/python -m pytest -q tests/test_delivery.py` with its controlled clock.
+
+Full run with `.ldenv/bin/python -m pytest -q` passed 96 tests and 10 subtests, including 17 new delivery cases. Updated the Phase 5 timeout test to simulate delivery before waiting for a reply. Verified retry exhaustion, cancellation, safety checks, rolling cap, masked audit, rollback and concurrent workers using temporary SQLite. The existing Starlette HTTPX warning remains. No live messages or provider requests were made for Phase 6. See [ADR-005](docs/DECISIONS.md).
+
+## Phase 7 — Paired evaluation verified
+
+Collected 68 live Groq results on 34 synthetic messages using Qwen 3.8 27B. The provider rate-limited the first batch. Collection resumed from saved results with slower pacing. See [measured comparison](evaluation/report.md), [failure analysis](docs/EVALUATION.md) and [case traces](evaluation/results.json). Run `.ldenv/bin/python -m evaluation.run --out /tmp/leadflow-replay` for a credential-free replay with temporary SQLite, in-process HTTP and simulated delivery.
+
+Both prompts matched 34 tiers and first routes, including 8 of 8 Hot leads. Each passed all three duplicate cases and matched 26 of 27 exact-value labels. V2 retained more useful evidence for manipulation attempts. These are synthetic agreement checks. They do not validate production accuracy or confidence calibration.
+
+## Phase 8 — Local submission package verified
+
+Checked the original candidate DOCX. Added the [README](README.md), workflow diagram, versioned [prompt and schema pack](docs/PROMPTS.md), [rubric](docs/SCORING.md), [PRD](docs/PRD.md), [reflection](docs/REFLECTION.md) and [3:37 narrated demo](docs/leadflow-demo.mp4) with [captions](docs/leadflow-demo.srt). Closed failure-handling gaps for exhausted extraction and failed intake in [ADR-006](docs/DECISIONS.md).
+
+Installed the pinned requirements in a fresh Python 3.12 environment. Dependency checks passed. Ran the full suite in the project and from the extracted ZIP with 102 tests and 10 subtests passing. One Starlette HTTPX deprecation warning remains. Verified the offline replay, local document links and video decoding. The existing repository was anonymously accessible. Publication of this revision, public video verification and the employer form remain pending.

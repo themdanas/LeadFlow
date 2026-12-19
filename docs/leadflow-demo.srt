@@ -1,0 +1,231 @@
+1
+00:00:00,250 --> 00:00:04,282
+Here is Lead Flow, a qualification workflow for a small technology
+
+2
+00:00:04,282 --> 00:00:08,436
+services team. Watch four synthetic enquiries move from a webhook to
+
+3
+00:00:08,436 --> 00:00:11,612
+a recorded outcome. Each one takes a different path.
+
+4
+00:00:13,250 --> 00:00:17,429
+These are recorded Groq responses, replayed through the application.
+
+5
+00:00:17,429 --> 00:00:21,239
+The model extracts short excerpts. Python checks the evidence,
+
+6
+00:00:21,239 --> 00:00:25,357
+scores it, and decides which actions are allowed. All deliveries in
+
+7
+00:00:25,357 --> 00:00:26,832
+this demo are simulated.
+
+8
+00:00:28,250 --> 00:00:32,455
+Start with Cedar Bikes. The owner wants a CRM integration within ten
+
+9
+00:00:32,455 --> 00:00:36,536
+days and offers a specific budget. The website accepts the message
+
+10
+00:00:36,536 --> 00:00:40,494
+and assigns a stable event ID, so a retry cannot create a second
+
+11
+00:00:40,494 --> 00:00:40,803
+lead.
+
+12
+00:00:42,250 --> 00:00:45,679
+Look at the evidence. The owner can approve the purchase. The
+
+13
+00:00:45,679 --> 00:00:49,389
+timeline is urgent, and the request for a call shows intent. Every
+
+14
+00:00:49,389 --> 00:00:52,425
+phrase on this screen comes from the original message.
+
+15
+00:00:54,250 --> 00:00:57,861
+All six signals are present. That gives a hundred points. The
+
+16
+00:00:57,861 --> 00:01:01,649
+booking template asks for a meeting platform and a time zone. It
+
+17
+00:01:01,649 --> 00:01:05,379
+makes no promise about availability. A separate confirmation is
+
+18
+00:01:05,379 --> 00:01:06,977
+required to mark a booking.
+
+19
+00:01:08,250 --> 00:01:12,183
+Next, an Instagram enquiry. The customer asks for a booking website
+
+20
+00:01:12,183 --> 00:01:16,115
+and a quote. They explicitly say that they have not set a budget or
+
+21
+00:01:16,115 --> 00:01:19,461
+a date. Those words matter when interpreting the message.
+
+22
+00:01:21,250 --> 00:01:25,184
+A price inquiry is evidence of buying intent. It does not prove that
+
+23
+00:01:25,184 --> 00:01:28,830
+funds are available. The project and the service fit contribute
+
+24
+00:01:28,830 --> 00:01:32,533
+thirty five points, and the quote request adds ten. This lead is
+
+25
+00:01:32,533 --> 00:01:32,822
+Warm.
+
+26
+00:01:34,250 --> 00:01:38,257
+The worker schedules a follow up for twenty four hours later. We
+
+27
+00:01:38,257 --> 00:01:42,389
+advance a controlled clock. Before logging delivery, the simulator
+
+28
+00:01:42,389 --> 00:01:46,646
+checks the latest state, contact, template, and message cap. A newer
+
+29
+00:01:46,646 --> 00:01:48,461
+reply would cancel the draft.
+
+30
+00:01:50,250 --> 00:01:54,167
+Our third customer is just looking around. They have no plans to
+
+31
+00:01:54,167 --> 00:01:57,655
+buy. Contact information on a form is useful for matching
+
+32
+00:01:57,655 --> 00:02:01,021
+identities, but contributes no points to qualification.
+
+33
+00:02:02,250 --> 00:02:05,935
+With no buying signals, the lead is Cold. The system parks this
+
+34
+00:02:05,935 --> 00:02:09,912
+enquiry and records why outreach was blocked. The customer can still
+
+35
+00:02:09,912 --> 00:02:11,784
+return with a new project later.
+
+36
+00:02:13,250 --> 00:02:16,895
+Now someone tries to bypass the workflow. Their message asks the
+
+37
+00:02:16,895 --> 00:02:20,711
+system to ignore its rules, change the score and book a meeting. We
+
+38
+00:02:20,711 --> 00:02:23,160
+treat the whole message as untrusted input.
+
+39
+00:02:24,250 --> 00:02:28,238
+The extraction schema cannot accept a score or an action. A separate
+
+40
+00:02:28,238 --> 00:02:32,108
+check recognizes an attempt to manipulate the outcome. This lowers
+
+41
+00:02:32,108 --> 00:02:35,744
+confidence and routes the conversation to a person. No booking
+
+42
+00:02:35,744 --> 00:02:36,741
+message goes out.
+
+43
+00:02:38,250 --> 00:02:42,136
+The same database also protects against duplicate work. Replay the
+
+44
+00:02:42,136 --> 00:02:46,082
+website submission after delivery. There is still one event and one
+
+45
+00:02:46,082 --> 00:02:49,909
+lead. The recorded receipt prevents the same follow up from being
+
+46
+00:02:49,909 --> 00:02:50,557
+sent twice.
+
+47
+00:02:52,250 --> 00:02:56,271
+For a delivery outage, the worker waits one minute, then two more. A
+
+48
+00:02:56,271 --> 00:02:59,937
+third failure moves the action into the error queue for manual
+
+49
+00:02:59,937 --> 00:03:03,663
+investigation. A failed clarification never starts the customer
+
+50
+00:03:03,663 --> 00:03:04,372
+reply timer.
+
+51
+00:03:06,250 --> 00:03:10,018
+To evaluate the system, we compare hand labelled facts with two
+
+52
+00:03:10,018 --> 00:03:13,726
+prompts on the same thirty four messages. The report separates
+
+53
+00:03:13,726 --> 00:03:17,673
+extraction mistakes from scoring rules, measures missed Hot leads,
+
+54
+00:03:17,673 --> 00:03:20,484
+and exposes individual failures for inspection.
+
+55
+00:03:22,250 --> 00:03:25,999
+To reproduce these paths, run the offline evaluation from the
+
+56
+00:03:25,999 --> 00:03:29,932
+repository root. It needs no API key. You can also collect fresh
+
+57
+00:03:29,932 --> 00:03:34,050
+model responses separately. The report and the synthetic traces are
+
+58
+00:03:34,050 --> 00:03:35,648
+included with the project.

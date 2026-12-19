@@ -1,6 +1,6 @@
 # LeadFlow Implementation Plan
 
-Use synthetic leads throughout. Phases 1 through 5 are verified in the [progress notes](progress.md). Phase 6 is next.
+Use synthetic leads throughout. Phases 1 through 7 and the local Phase 8 package are verified in the [progress notes](progress.md). Public release and submission remain pending.
 
 - [x] **1. Establish baseline scoring and routing.** Run labelled facts directly through the deterministic scoring, classification and routing rules. Retain fixtures with the expected class and route so later changes can be checked against the baseline.
 
@@ -12,8 +12,10 @@ Use synthetic leads throughout. Phases 1 through 5 are verified in the [progress
 
 - [x] **5. Route conversations through the lifecycle.** Define transitions for replies, clarification timeouts, booking, follow-up, parking and human handover. Exercise each path with synthetic events and a controlled clock. Assert the resulting state and action, including cancellation of a pending follow-up after booking or handover.
 
-- [ ] **6. Verify delivery under failure.** Exercise safety checks and delivery limits before sending. Simulate transient and persistent delivery failures. Verify bounded retries, placement in the error queue after retries are exhausted, and an audit record for each attempted or blocked action.
+- [x] **6. Verify delivery under failure.** Exercise safety checks and delivery limits before sending. Simulate transient and persistent delivery failures. Verify bounded retries, placement in the error queue after retries are exhausted, and an audit record for each attempted or blocked action.
 
-- [ ] **7. Run paired evaluations and analyse failures.** Score each held-out case twice using the same rules, first with labelled facts and then with facts extracted from its message. Compare both predictions with the expected class and route. Report Hot-lead recall, per-class precision and case counts. Inspect disagreements to distinguish extraction errors from scoring or routing errors.
+- [x] **7. Run paired evaluations and analyse failures.** Score each held-out case twice using the same rules, first with labelled facts and then with facts extracted from its message. Compare both predictions with the expected class and route. Report Hot-lead recall, per-class precision and case counts. Inspect disagreements to distinguish extraction errors from scoring or routing errors.
 
-- [ ] **8. Verify and package the submission.** Check deliverables against the original assignment. Follow the documented setup from a clean environment, run the tests and record a demo using synthetic leads. Open every submitted link and distinguish mocked integrations from live checks. Build a dashboard only if time remains after the required deliverables pass verification.
+- [x] **8. Verify and package the submission locally.** Check deliverables against the original assignment. Follow the documented setup from a clean environment, run the tests and record a demo using synthetic leads. Verify package links and distinguish simulated integrations from live checks.
+
+- [ ] **External submission.** Publish the reviewed revision and video, check anonymous access to the published artifacts, and submit links via the employer form.
