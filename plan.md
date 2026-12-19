@@ -1,12 +1,12 @@
 # LeadFlow Implementation Plan
 
-Use synthetic leads throughout. Phases 1 and 2 are verified in the [progress notes](progress.md). Phase 3 is next.
+Use synthetic leads throughout. Phases 1 through 3 are verified in the [progress notes](progress.md). Phase 4 is next.
 
 - [x] **1. Establish baseline scoring and routing.** Run labelled facts directly through the deterministic scoring, classification and routing rules. Retain fixtures with the expected class and route so later changes can be checked against the baseline.
 
 - [x] **2. Normalize Instagram and website intake.** Define each source payload and expose a FastAPI endpoint for each. Map both to one Pydantic schema. Test equivalent submissions across sources, the expected handling of missing contact details, rejection of invalid input, and stable event IDs when the same submission is retried.
 
-- [ ] **3. Persist leads and their history.** Store leads, channel identities, lifecycle state, incoming events and transition history. Verify that a known cross-channel identity resolves to one lead, unrelated leads stay distinct, and replaying an event creates no duplicate transition or action.
+- [x] **3. Persist leads and their history.** Store leads, channel identities, lifecycle state, incoming events and transition history. Verify that a known cross-channel identity resolves to one lead, unrelated leads stay distinct, and replaying an event creates no duplicate transition or action.
 
 - [ ] **4. Extract facts and explain scores.** Label synthetic messages with expected facts and outcomes before tuning. Validate LLM output with Pydantic, retain supporting message excerpts and record extraction confidence. Test successful repair and the fallback when repair fails. Show how each accepted fact contributes to the deterministic score.
 

@@ -1,10 +1,28 @@
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, StringConstraints
+import phonenumbers
+from pydantic import AfterValidator, BaseModel, ConfigDict, StringConstraints
 
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 EventId = Annotated[str, StringConstraints(min_length=1, pattern=r"^\S+$")]
+
+
+def normalize_phone(value: str) -> str:
+    try:
+        number = phonenumbers.parse(value, "US")
+    except phonenumbers.NumberParseException as exc:
+        raise ValueError("Cannot parse phone number") from exc
+    if not phonenumbers.is_valid_number(number):
+        raise ValueError("Invalid phone number")
+    return phonenumbers.format_number(number, phonenumbers.PhoneNumberFormat.E164)
+
+
+# Restrict input before parsing so text, vanity numbers and extensions cannot
+# silently turn into another customer's identity.
+Phone = Annotated[
+    Text, StringConstraints(pattern=r"^\+?[0-9(). -]+$"), AfterValidator(normalize_phone)
+]
 
 
 class InstagramPayload(BaseModel):
@@ -21,7 +39,7 @@ class WebsitePayload(BaseModel):
     submission_id: EventId
     message: Text
     email: Text | None = None
-    phone: Text | None = None
+    phone: Phone | None = None
 
 
 class LeadInput(BaseModel):
@@ -30,4 +48,4 @@ class LeadInput(BaseModel):
     message: Text
     instagram_sender_id: Text | None = None
     email: Text | None = None
-    phone: Text | None = None
+    phone: Phone | None = None

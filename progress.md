@@ -33,4 +33,29 @@ Ran `.ldenv/bin/python -m pytest -q test_policy.py tests/test_ingestion.py`. All
 
 With `.ldenv` active, run `pytest tests/test_ingestion.py -v` from the repository root. [pytest.ini](pytest.ini) adds the root to Python’s import path during testing so the pytest launcher can find `app`. Verified 22 ingestion tests and 25 tests overall with `pytest -q`. The HTTPX warning remains.
 
-Phase 3 (persistence, identity matching and replay handling) is pending. See the [implementation plan](plan.md).
+## Phase 3 — Local persistence verified
+
+Run `.ldenv/bin/python -m uvicorn app.main:app` from the repository root. Startup creates the ignored `leadflow.sqlite3` file. Use synthetic inputs only. Successful webhook responses retain the Phase 2 format. See [ADR-002](docs/DECISIONS.md) for matching assumptions and error responses.
+
+### Reproduce the synthetic cross-channel workflow
+
+Install updated dependencies with `.ldenv/bin/python -m pip install -r requirements.txt`. Start the local API as above using a fresh demo database. In another terminal at the repository root, run the following commands in order.
+
+```bash
+curl -fsS http://127.0.0.1:8000/webhooks/instagram -H 'Content-Type: application/json' -d '{"message_id":"a","sender_id":"demo-7","text":"Hello"}'
+.ldenv/bin/python -m app.link_demo leadflow.sqlite3
+curl -fsS http://127.0.0.1:8000/webhooks/website -H 'Content-Type: application/json' -d '{"submission_id":"b","email":"Demo@example.test","message":"Following up"}'
+sqlite3 leadflow.sqlite3 'SELECT lead_id, event_id, kind, status FROM events JOIN actions USING (event_id);'
+```
+
+Expect two rows with the same lead ID and one pending action each. Repeat the sequence and expect unchanged rows. The local command simulates a verified pair. Skipping it creates separate leads that the helper will refuse to merge.
+
+Ran `.ldenv/bin/pytest -q` with 31 passing tests and 10 passing subtests. Six new tests use temporary SQLite files and cover restart, known and unrelated identities, contact updates, conflicts, concurrent retries and rollback after a forced write failure. HTTP tests run in process. The Starlette HTTPX warning remains.
+
+Phase 4 will extract facts and explain scores. Pending actions have no worker yet. No live integrations were exercised.
+
+### Phase 3 identity refinement
+
+US national and international phone formats now normalize to E.164. Invalid values return 422. Website-only contact updates still work. New contacts on Instagram-linked leads return 409. See [ADR-002](docs/DECISIONS.md) for the trust boundary and legacy database limitations.
+
+Ran `.ldenv/bin/python -m pytest -q` with 42 passing tests and 10 passing subtests. The existing Starlette HTTPX deprecation warning remains. The new tests exercise formatted retries, distinct numbers, legacy replay conflicts, invalid input, international parsing, the local command, webhook ingestion, rejected verification claims and conflicts. Tests use in-process HTTP, a real local subprocess and temporary SQLite files. No live identity verification was performed. `.ldenv/bin/python -m pip check` found no broken requirements.
